@@ -43,54 +43,46 @@ layout: default
 {% endif %}
 
 
-<div id="post-list" class="flex-grow-1 px-xl-1">
+<div id="post-list" class="flex-grow-1">
   {% for post in posts %}
-    <article class="card-wrapper card writeup-card">
-      <a href="{{ post.url | relative_url }}" class="post-preview">
-        <div class="writeup-cover">
-          {% if post.image %}
-            {% assign src = post.image.path | default: post.image %}
-            {% if post.media_subpath %}
-              {% unless src contains '://' %}
-                {% assign src = post.media_subpath
-                  | append: '/'
-                  | append: src
-                  | replace: '///', '/'
-                  | replace: '//', '/'
-                %}
-              {% endunless %}
-            {% endif %}
-            {% assign alt = post.image.alt | xml_escape | default: 'Portada' %}
-            <img src="{{ src }}" alt="{{ alt }}" loading="lazy">
-          {% endif %}
-        </div>
-
-        <div class="card-body d-flex flex-column">
+    {% assign has_cover = false %}
+    {% if post.image %}{% assign has_cover = true %}{% endif %}
+    <article class="wcard{% if has_cover == false %} no-cover{% endif %}{% if post.pin %} is-pinned{% endif %}">
+      <a href="{{ post.url | relative_url }}" class="wcard-link">
+        <div class="wcard-body">
           {% if post.categories.size > 0 %}
-            <div class="writeup-labels">
-              {% for category in post.categories %}<span>{{ category }}</span>{% endfor %}
+            <div class="wcard-chips">
+              {% for category in post.categories %}<span class="chip chip-{{ forloop.index }}">{{ category }}</span>{% endfor %}
             </div>
           {% endif %}
 
-          <h1 class="card-title">{{ post.title }}</h1>
+          <h2 class="wcard-title">{{ post.title }}</h2>
 
-          <div class="card-text content mt-0 mb-3">
-            <p>{% include post-summary.html %}</p>
-          </div>
+          <p class="wcard-desc">{% include post-summary.html %}</p>
 
-          <div class="post-meta flex-grow-1 d-flex align-items-end">
-            <div class="me-auto">
-              <i class="far fa-calendar fa-fw me-1"></i>
-              {% include datetime.html date=post.date lang=lang %}
-            </div>
+          <div class="wcard-meta">
+            {% include datetime.html date=post.date lang=lang %}
+            <span class="dot" aria-hidden="true"></span>
+            {% include read-time.html content=post.content lang=lang %}
             {% if post.pin %}
-              <div class="pin ms-1">
-                <i class="fas fa-thumbtack fa-fw"></i>
-                <span>{{ site.data.locales[lang].post.pin_prompt }}</span>
-              </div>
+              <span class="dot" aria-hidden="true"></span>
+              <span class="pinned">Fijado</span>
             {% endif %}
           </div>
         </div>
+
+        {% if has_cover %}
+          {% assign src = post.image.path | default: post.image %}
+          {% if post.media_subpath %}
+            {% unless src contains '://' %}
+              {% assign src = post.media_subpath | append: '/' | append: src | replace: '///', '/' | replace: '//', '/' %}
+            {% endunless %}
+          {% endif %}
+          {% assign alt = post.image.alt | xml_escape | default: 'Portada' %}
+          <div class="wcard-cover">
+            <img src="{{ src | relative_url }}" alt="{{ alt }}" loading="lazy">
+          </div>
+        {% endif %}
       </a>
     </article>
   {% endfor %}
