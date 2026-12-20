@@ -1,0 +1,320 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* append your custom style below */
+
+/* ===== Estilo propio: negro y rojo ===== */
+
+:root,
+html[data-mode='light'] {
+  --link-color: #c8262c;
+  --sidebar-active-color: #c8262c;
+}
+
+html[data-mode='dark'],
+html:not([data-mode]) {
+  --main-bg: #0f0f11;
+  --sidebar-bg: #0a0a0b;
+  --topbar-bg: rgba(15, 15, 17, 0.85);
+  --card-bg: #17171a;
+  --main-border-color: #26262b;
+  --sidebar-border-color: #26262b;
+  --text-color: #cfcfd4;
+  --heading-color: #f4f4f5;
+  --link-color: #e5484d;
+  --sidebar-active-color: #e5484d;
+  --sidebar-hover-bg: rgba(229, 72, 77, 0.1);
+  --btn-border-color: #2c2c32;
+  --tag-hover: rgba(229, 72, 77, 0.18);
+  --blockquote-border-color: #e5484d;
+}
+
+body, #main-wrapper {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Arial, sans-serif;
+}
+
+/* Sidebar: línea roja y avatar cuadrado con marco */
+#sidebar {
+  border-right: 2px solid #e5484d;
+}
+
+#sidebar #avatar img {
+  border-radius: 18px;
+  border: 2px solid #e5484d;
+  box-shadow: none;
+}
+
+#sidebar .site-title a {
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+#sidebar .site-subtitle {
+  color: #9a9aa2;
+}
+
+/* Entradas de la portada */
+#post-list .card {
+  border: 1px solid #26262b;
+  border-left: 3px solid transparent;
+  border-radius: 10px;
+  box-shadow: none;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+#post-list .card:hover {
+  border-left-color: #e5484d;
+  transform: translateX(2px);
+}
+
+#post-list .card-title {
+  font-weight: 700;
+}
+
+/* Etiquetas cuadradas con borde rojo al pasar el ratón */
+.post-tag, a.post-tag {
+  border-radius: 6px;
+  border: 1px solid #2c2c32;
+  background: transparent;
+}
+
+.post-tag:hover, a.post-tag:hover {
+  border-color: #e5484d;
+  color: #e5484d;
+}
+
+/* Contenido de los posts */
+.content h2, .content h3 {
+  font-weight: 700;
+}
+
+.content h2 {
+  border-bottom: 1px solid #26262b;
+  padding-bottom: 0.3em;
+}
+
+.content img {
+  border-radius: 8px;
+  border: 1px solid #26262b;
+}
+
+::selection {
+  background: #e5484d;
+  color: #fff;
+}
+
+/* ===== Portada ===== */
+.home-hero {
+  position: relative;
+  padding: 2.2rem 2rem 2rem 2.2rem;
+  margin-bottom: 1.75rem;
+  border: 1px solid #26262b;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #17171a 0%, #1a1214 60%, #231416 100%);
+  overflow: hidden;
+}
+
+.home-hero::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: #e5484d;
+}
+
+.home-hero__eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #e5484d;
+}
+
+.home-hero__title {
+  margin: 0 0 0.6rem;
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #f4f4f5;
+}
+
+.home-hero__text {
+  max-width: 34rem;
+  margin: 0 0 1.2rem;
+  color: #a1a1aa;
+}
+
+.home-hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+  margin-bottom: 1.4rem;
+  font-size: 0.85rem;
+  color: #8b8b93;
+}
+
+.home-hero__stats strong {
+  margin-right: 0.3rem;
+  font-size: 1.3rem;
+  color: #f4f4f5;
+}
+
+.btn-red, .btn-ghost {
+  display: inline-block;
+  margin-right: 0.6rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-red {
+  background: #e5484d;
+  color: #fff !important;
+}
+
+.btn-red:hover { background: #c8262c; }
+
+.btn-ghost {
+  border: 1px solid #3a3a41;
+  color: #e4e4e7 !important;
+}
+
+.btn-ghost:hover { border-color: #e5484d; }
+
+/* ===== Cuadrícula de writeups ===== */
+#post-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  #post-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+#post-list .writeup-card {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #26262b;
+  border-radius: 12px;
+  box-shadow: none;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+#post-list .writeup-card:hover {
+  border-color: #e5484d;
+  transform: translateY(-3px);
+}
+
+#post-list .writeup-card .post-preview {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.writeup-cover {
+  aspect-ratio: 1.91 / 1;
+  overflow: hidden;
+  background: #101012;
+}
+
+.writeup-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  border-radius: 0;
+}
+
+.writeup-cover__fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e5484d;
+  background: linear-gradient(135deg, #131315, #271618);
+}
+
+.writeup-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.writeup-labels span {
+  padding: 0.1rem 0.5rem;
+  border-radius: 5px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e5484d;
+  background: rgba(229, 72, 77, 0.12);
+}
+
+#post-list .writeup-card .card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* ===== Sidebar ===== */
+#sidebar #avatar {
+  border-radius: 18px !important;
+  border: 2px solid #e5484d;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+#sidebar #avatar img {
+  border-radius: 0;
+  border: 0;
+}
+
+#sidebar .site-subtitle {
+  font-style: normal !important;
+  color: #8b8b93;
+}
+
+#sidebar .nav-link {
+  border-radius: 8px;
+  letter-spacing: 0.08em;
+}
+
+#sidebar .nav-item.active .nav-link {
+  color: #e5484d;
+  background: rgba(229, 72, 77, 0.12);
+  box-shadow: inset 3px 0 0 #e5484d;
+}
+
+#sidebar #avatar {
+  border-radius: 50% !important;
+}
+
+#sidebar #avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 43% 30%;
+}
