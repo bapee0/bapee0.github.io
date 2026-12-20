@@ -16,7 +16,7 @@ timezone:
 
 title: Chirpy # the main title
 
-tagline: A text-focused Jekyll theme # it will display as the subtitle
+tagline: "Future Pentester | Web-RTA"
 
 description: >- # used by seo meta and the atom feed
   A minimal, responsive and feature-rich Jekyll theme for technical writing.
@@ -239,7 +239,7 @@ jekyll-archives:
 lang: es
 timezone: Europe/Madrid
 title: bapee0
-tagline: Writeups de CTFs y notas de pentesting
+tagline: "Future Pentester | Web-RTA"
 url: "https://bapee0.github.io"
 github:
   username: bapee0
